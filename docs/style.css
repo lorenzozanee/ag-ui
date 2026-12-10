@@ -34,10 +34,10 @@ img[src$="/logo/dotnet.svg"] {
 /* OpenBot showcase banner (docs.json "banner").
    Mintlify renders the banner content as markdown and strips custom class
    names, so the pieces are targeted by structure:
-     p > span:first-child            -> "Top products using AG-UI" pill
-     [data-streamdown="strong"]      -> "OpenBot" (orb drawn with ::before)
-     p > span:not(...):last-of-type  -> tagline (hidden on small screens)
+     [data-streamdown="strong"]      -> headline (orb drawn with ::before)
      a                               -> CTA button
+   Optional plain <span>s are also styled: the first one as a small pill
+   label, any later ones as a tagline that is hidden on small screens.
    Mintlify measures the banner and sets --banner-height, so the taller strip
    pushes the navbar and sidebar down on its own. The !important flags beat
    Mintlify's own [&_*]:text-white/95! and bg-primary-dark utilities. */
@@ -69,7 +69,7 @@ img[src$="/logo/dotnet.svg"] {
   justify-content: center;
   gap: 8px 16px;
 }
-#banner p > span:first-child {
+#banner p > span:first-child:not([data-streamdown]) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -134,5 +134,5 @@ img[src$="/logo/dotnet.svg"] {
   #banner p { gap: 8px 10px; }
   #banner [data-streamdown="strong"] { font-size: 16px; }
   #banner [data-streamdown="strong"]::before { width: 26px; height: 26px; }
-  #banner p > span:first-child { font-size: 10px; }
+  #banner p > span:first-child:not([data-streamdown]) { font-size: 10px; }
 }

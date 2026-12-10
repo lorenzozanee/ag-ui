@@ -8,6 +8,10 @@
     "dark": "#09090b"
   },
   "favicon": "/favicon.svg",
+  "banner": {
+    "content": "<span>Top products using AG-UI</span> **OpenBot** <span>AI coworkers, each with a computer of its own</span> [Try OpenBot at open.bot →](https://open.bot)",
+    "dismissible": true
+  },
   "navigation": {
     "tabs": [
       {
